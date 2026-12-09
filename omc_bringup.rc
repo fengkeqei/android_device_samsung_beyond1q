@@ -1,0 +1,51 @@
+# beyond1q OMC (Operator Mobile Customization) bring-up.
+#
+# This port builds a single system image whose /product is a subdirectory of
+# it. Stock Samsung ships /omc in a separate product partition (sda27) that the
+# SAR layout used here never mounts, so /product/omc simply did not exist and
+# libsec-ril's Region::LoadNetworkTypeCapability() got an empty carrier feature
+# table:
+#
+#   D/SemNativeCarrierFeature_vendor: [getString] key:CarrierFeature_RIL_
+#       ConfigNetworkTypeCapability value:(null)
+#   D/RILD: LoadNetworkTypeCapability - (), len: 0/15
+#
+# With an empty table the modem's own selection preference (NV has mode_pref
+# 0xc = GSM|WCDMA, no LTE bit 0x10) is not recognised and collapses to 0:
+#
+#   D/RILD: RxGetSystemSelectionPref: mode pref 0xc is converted to 0
+#
+# which leaves LTE masked away and registration impossible. Verified on device
+# once the tree was reachable: LoadNetworkTypeCapability - (CHC-CHC-GLB-CHN),
+# len: 15/15, and the mode_pref conversion stops.
+#
+# Two files in the stock tree (cscfeature.xml and customer_carrier_feature.json)
+# are shipped encrypted -- libsemnativecarrierfeature.so decrypts them with
+# CHC_keystrings.dat at runtime -- so they are not valid XML. They are carried
+# in the image with an .enc suffix so the build system's xmllint rule does not
+# reject them, and are copied under their real names to a writable directory
+# here, because the runtime path has to match what the blob looks for.
+#
+# mdc.vendor.nw_path is consulted first and holds no persist.* prefix, so it
+# must be re-set on every boot from here.
+
+on post-fs-data
+    mkdir /data/vendor/omc 0770 radio radio
+    mkdir /data/vendor/omc/system 0770 radio radio
+    copy /product/omc/CHC/system/cscfeature.xml.enc /data/vendor/omc/system/cscfeature.xml
+    copy /product/omc/CHC/system/customer_carrier_feature.json.enc /data/vendor/omc/system/customer_carrier_feature.json
+    # init's chown takes no -R (host_init_verifier rejects it with "chown
+    # requires between 2 and 3 arguments"); list the two files explicitly.
+    chown radio radio /data/vendor/omc/system/cscfeature.xml
+    chown radio radio /data/vendor/omc/system/customer_carrier_feature.json
+    chmod 0640 /data/vendor/omc/system/cscfeature.xml
+    chmod 0640 /data/vendor/omc/system/customer_carrier_feature.json
+
+    setprop persist.sys.omc_path /product/omc
+    setprop persist.sys.omcnw_path /product/omc/CHC
+    setprop persist.sys.omc_etcpath /product/omc/CHC/etc
+    setprop persist.sys.omc_support true
+    setprop persist.sys.sec_feature /data/vendor/omc/system
+    setprop persist.sys.sec_feature2 /data/vendor/omc/system
+    setprop mdc.vendor.nw_path /data/vendor/omc/system
+    setprop mdc.vendor.nw_path2 /data/vendor/omc/system

@@ -1,0 +1,67 @@
+{
+  "update_version": 2,
+  "min_swver": "",
+  "note": "Overwriting EVS codec for CMCC",
+  "imsprofile_update": {
+    "profile": [
+      {
+        "name": "CMCC Mobile VoLTE",
+        "mnoname": "CMCC_CN",
+        "audio_codec": "AMRBE-WB,AMR-WB,AMRBE,AMR,DTMFWB,DTMF",
+        "enable_evs_codec": false,
+        "evs_bit_rate_send": "9.6-24.4",
+        "evs_bit_rate_receive": "9.6-24.4",
+        "evs_default_bitrate": "24.4",
+        "evs_bandwidth_send": "nb-swb",
+        "evs_bandwidth_receive": "nb-swb",
+        "evs_default_bandwidth": "nb-swb",
+        "evs_max_red": -1
+      },
+      {
+        "name": "CMCC Emergency",
+        "mnoname": "CMCC_CN",
+        "audio_codec": "AMRBE-WB,AMR-WB,AMRBE,AMR,DTMFWB,DTMF",
+        "enable_evs_codec": false,
+        "evs_bit_rate_send": "9.6-24.4",
+        "evs_bit_rate_receive": "9.6-24.4",
+        "evs_default_bitrate": "24.4",
+        "evs_bandwidth_send": "nb-swb",
+        "evs_bandwidth_receive": "nb-swb",
+        "evs_default_bandwidth": "nb-swb",
+        "evs_max_red": -1
+      },
+      {
+        "name": "SKT E911",
+        "mnoname": "SKT_KR",
+        "audio_codec": "AMRBE-WB,AMR-WB,AMRBE,AMR,DTMFWB,DTMF"
+      },
+	  {
+        "name": "KT E911",
+        "mnoname": "KT_KR",
+        "audio_codec": "AMRBE-WB,AMR-WB,AMRBE,AMR,DTMFWB,DTMF"
+      },
+	{
+        "name": "LGU E911",
+        "mnoname": "LGU+_KR",
+        "audio_codec": "AMRBE-WB,AMR-WB,AMRBE,AMR,DTMFWB,DTMF"
+      }
+    ]
+  },
+  "note": "Disable RCS Service",
+  "imsswitch_update": {
+    "imsswitch": [
+      {
+        "mnoname": "CMCC_CN",
+        "enableServiceRcs": false,
+        "enableServiceRcschat": false
+      },
+      {
+        "mnoname": "CBN_CN",
+        "enableIms": true,
+        "enableServiceVolte": true,
+        "enableServiceSmsip": true,
+        "enableServiceVilte": true
+      }
+    ]
+  }
+}

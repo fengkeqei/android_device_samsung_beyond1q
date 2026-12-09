@@ -51,13 +51,13 @@ on post-fs-data
 
 # OverlayManager does not persist the gestural overlay enabled-state across
 # reboots on this device; re-apply after boot so gesture nav comes up.
-# NOTE: seclabel u:r:su:s0 exists via KernelSU; a clean enforcing ROM needs a
-# proper sepolicy domain (network context ioctls) for this service.
+# NOTE: previously seclabel u:r:su:s0 (only existed via KernelSU). KSU removed; on
+# this permissive ROM use an existing vendor domain so the watcher can run.
 service wifi_pm_fix /system/bin/sh /vendor/bin/wifi_pm_fix.sh
     class late_start
     user root
     group root wifi inet
-    seclabel u:r:su:s0
+    seclabel u:r:vendor_legacy_service:s0
 
 on property:sys.boot_completed=1
     # bcmdhd PCIe RPM (D3) skips RX ring buffers on resume -> RX throughput

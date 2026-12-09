@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<SW-Configuration>
+    <MobileData>
+        <PublicName>SM-G9730</PublicName>
+    </MobileData>
+    <OmcYn>Y</OmcYn>
+    <MultiCode>CHC</MultiCode>
+    <CustomerDataSet>
+        <CSCName>G9730CHC</CSCName>
+        <CSCVersion>8HZE1</CSCVersion>
+        <NbCustomer>1</NbCustomer>
+        <CustomerData src="/Customer/CHC/customer.xml" />
+    </CustomerDataSet>
+    <OmcInfo>
+        <OmcCode>
+            <CustomerCode>CHC</CustomerCode>
+            <Version>SAOMC_SM-G9730_CHC_CHC_12_0019</Version>
+            <CustomerEdition>ED0004</CustomerEdition>
+        </OmcCode>
+    </OmcInfo>
+</SW-Configuration>

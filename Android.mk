@@ -7,7 +7,9 @@ include device/samsung/sm8150-common/rootdir/Android.mk
 # allocator, mount-point placeholders).
 include device/samsung/sm8150-common/vendor_native_prebuilts.mk
 
-# Stock HIDL interface libraries the prebuilt vendor HALs DT_NEEDED. Generated
-# by gen_vendor_hidl_prebuilts.py from the same list the old debugfs injector
-# used, so vendor.img is self-contained and no longer needs post-processing.
-include device/samsung/sm8150-common/vendor_hidl_prebuilts.mk
+# Stock HIDL interface libraries the prebuilt vendor HALs DT_NEEDED are now
+# declared as Soong prebuilts in device/samsung/sm8150-common/Android.bp
+# (samsung_vblob_*). The Make prebuilts in vendor_hidl_prebuilts.mk are kept
+# for reference but must not be included: Make module rules exist even when
+# the module is not in PRODUCT_PACKAGES and would conflict with the Soong
+# prebuilts that install the same paths (both 32- and 64-bit).

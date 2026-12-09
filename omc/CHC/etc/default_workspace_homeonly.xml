@@ -1,0 +1,428 @@
+<?xml version='1.0' encoding='UTF-8' standalone='yes' ?>
+
+<!--
+Copyright (C) 2016 The Android Open Source Project
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+  http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+ 
+<favorites xmlns:launcher="http://schemas.android.com/apk/res/com.sec.android.app.launcher">
+
+    <home>
+        <!-- appwidget : Weather -->
+        <appwidget 
+            screen="0" 
+            packageName="com.sec.android.daemonapp" 
+            className="com.sec.android.daemonapp.appwidget.WeatherAppWidget2x1" 
+            x="0" 
+            y="2" 
+            spanX="4" 
+            spanY="1" />
+
+        <!-- Galaxy Store -->
+        <favorite 
+            screen="0" 
+            packageName="com.sec.android.app.samsungapps" 
+            className="com.sec.android.app.samsungapps.SamsungAppsMainActivity" 
+            x="0" 
+            y="4" />
+			
+		<!-- appwidget : Search -->
+        <appwidget 
+            screen="0" 
+            packageName="com.samsung.android.app.searchwidget" 
+            className="com.samsung.android.app.searchwidget.ui.SearchWidget" 
+            x="0" 
+            y="3" 
+            spanX="4" 
+            spanY="1" />
+
+        <!-- Gallery -->
+        <favorite 
+            screen="0" 
+            packageName="com.sec.android.gallery3d" 
+            className="com.samsung.android.gallery.app.activity.GalleryActivity" 
+            x="1" 
+            y="4" />
+
+        <!-- Samsung Themes -->
+        <favorite 
+            screen="0" 
+            packageName="com.samsung.android.themestore" 
+            className="com.samsung.android.themestore.activity.Launcher" 
+            x="2" 
+            y="4" />
+
+        <!-- Samsung Assistant -->
+        <favorite 
+            screen="0" 
+            packageName="com.samsung.android.app.sreminder" 
+            className="com.samsung.android.app.sreminder.SReminderActivity" 
+            x="3" 
+            y="4" />
+
+        <!-- folder : Samsung -->
+        <folder 
+            screen="1" 
+            title="Samsung" 
+            x="0" 
+            y="0">
+	    <!-- Samsung Galaxy -->
+	    <favorite
+		screen="0"
+		packageName="com.samsung.android.galaxy"
+		className="com.samsung.android.galaxy.MainActivity" />
+            <!-- SmartThings -->
+            <favorite 
+                screen="1" 
+                packageName="com.samsung.android.oneconnect" 
+                className="com.samsung.android.oneconnect.ui.SCMainActivity" />
+            <!-- Voice Recorder -->
+            <favorite 
+                screen="2" 
+                packageName="com.sec.android.app.voicenote" 
+                className="com.sec.android.app.voicenote.main.VNMainActivity" />
+            <!-- Email -->
+            <favorite 
+                screen="3" 
+                packageName="com.samsung.android.email.provider" 
+                className="com.samsung.android.email.ui.activity.MessageListXL" />
+            <!-- My Files -->
+            <favorite 
+                screen="4" 
+                packageName="com.sec.android.app.myfiles" 
+                className="com.sec.android.app.myfiles.external.ui.MainActivity" />
+            <!-- Samsung Health -->
+            <favorite 
+                screen="5" 
+                packageName="com.sec.android.app.shealth" 
+                className="com.samsung.android.app.shealth.home.HomeMainActivity" />
+            <!-- Galaxy Wearable -->
+            <favorite 
+                screen="6" 
+                packageName="com.samsung.android.app.watchmanager" 
+                className="com.samsung.android.app.watchmanager.setupwizard.SetupWizardWelcomeActivity" />
+            <!-- Samsung Members -->
+            <favorite 
+                screen="7" 
+                packageName="com.samsung.android.voc" 
+                className="com.samsung.android.voc.app.LauncherActivity" />
+            <!-- Radio -->
+            <favorite 
+                screen="8" 
+                packageName="com.sec.android.app.fm" 
+                className="com.sec.android.app.fm.MainActivity" />
+            <!-- AR Zone -->
+            <favorite 
+                screen="9" 
+                packageName="com.samsung.android.arzone" 
+                className="com.samsung.android.arzone.ARZoneLauncher" />
+				<!-- Search -->
+            <favorite 
+            screen="10" 
+            packageName="com.samsung.android.app.searchwidget" 
+            className="com.samsung.android.app.searchwidget.ui.FeedsActivity" 
+		     />
+        </folder>
+
+        <!-- folder : Microsoft 应用程序 -->
+        <folder 
+            screen="1" 
+            title="Microsoft 应用程序" 
+            x="1" 
+            y="0">
+            <!-- Office Mobile -->
+            <favorite 
+                screen="0" 
+                packageName="com.microsoft.office.officehub" 
+                className="com.microsoft.office.officesuite.OfficeSuiteActivity" />
+            <!-- LinkedIn -->
+            <favorite 
+                screen="1" 
+                packageName="com.linkedin.android" 
+                className="com.linkedin.android.authenticator.LaunchActivity" />
+        </folder>
+
+        <!-- Samsung Pay -->
+        <favorite 
+            screen="1" 
+            packageName="com.samsung.android.spay" 
+            className="com.samsung.android.spay.ui.SpayMainActivity" 
+            x="2" 
+            y="0" />
+
+        <!-- Clock -->
+        <favorite 
+            screen="1" 
+            packageName="com.sec.android.app.clockpackage" 
+            className="com.sec.android.app.clockpackage.ClockPackage" 
+            x="3" 
+            y="0" />
+
+        <!-- Contacts -->
+        <favorite 
+            screen="1" 
+            packageName="com.samsung.android.app.contacts" 
+            className="com.samsung.android.contacts.contactslist.PeopleActivity" 
+            x="0" 
+            y="1" />
+
+        <!-- Settings -->
+        <favorite 
+            screen="1" 
+            packageName="com.android.settings" 
+            className="com.android.settings.Settings" 
+            x="1" 
+            y="1" />
+
+        <!-- Calendar -->
+        <favorite 
+            screen="1" 
+            packageName="com.samsung.android.calendar" 
+            className="com.samsung.android.app.calendar.activity.MainActivity" 
+            x="2" 
+            y="1" />
+
+        <!-- Calculator -->
+        <favorite 
+            screen="1" 
+            packageName="com.sec.android.app.popupcalculator" 
+            className="com.sec.android.app.popupcalculator.Calculator" 
+            x="3" 
+            y="1" />
+
+        <!-- Samsung Notes -->
+        <favorite 
+            screen="1" 
+            packageName="com.samsung.android.app.notes" 
+            className="com.samsung.android.app.notes.memolist.MemoListActivity" 
+            x="0" 
+            y="2" />
+
+        <!-- Samsung Data Store -->
+        <favorite 
+            screen="1" 
+            packageName="com.samsung.android.globalroaming" 
+            className="com.samsung.android.globalroaming.activity.StartingActivity" 
+            x="1" 
+            y="2" />
+
+        <!-- Samsung Reader -->
+        <favorite 
+            screen="1" 
+            packageName="com.mci.smagazine" 
+            className="com.chaozh.iReader.ui.activity.WelcomeActivity" 
+            x="2" 
+            y="2" />
+
+        <!-- Tips -->
+        <favorite 
+            screen="1" 
+            packageName="com.samsung.android.app.tips" 
+            className="com.samsung.android.app.tips.TipsMainActivity" 
+            x="3" 
+            y="2" />
+        <!-- Smart Manager -->
+        <favorite 
+            screen="1" 
+            packageName="com.samsung.android.sm_cn" 
+            className="com.samsung.android.sm.ui.cstyleboard.SmartManagerDashBoardActivity" 
+            x="0" 
+            y="3" />
+
+        <!-- Game Launcher -->
+        <favorite 
+            screen="1" 
+            packageName="com.samsung.android.game.gamehome" 
+            className="com.samsung.android.game.gamehome.activity.StartActivityCN" 
+            x="1" 
+            y="3" />
+			
+		<!-- weiyun stub -->
+        <favorite 
+            screen="1" 
+            packageName="com.qq.qcloud" 
+            className="com.qq.qcloud.activity.WeiyunRootActivity" 
+            x="2" 
+            y="3" />
+
+        <!-- folder : 精选应用 -->
+        <folder 
+            screen="2" 
+            title="精选应用" 
+            x="0" 
+            y="0">
+            <!-- NetEase News -->
+            <favorite 
+                screen="0" 
+                packageName="com.netease.newsreader.activity" 
+                className="com.netease.nr.biz.ad.newAd.AdActivity" />
+            <!-- Baidu -->
+            <favorite 
+                screen="1" 
+                packageName="com.baidu.searchbox" 
+                className="com.baidu.searchbox.SplashActivity" />
+            <!-- 携程旅行 -->
+            <favorite 
+                screen="2" 
+                packageName="ctrip.android.view" 
+                className="ctrip.business.splash.CtripSplashActivity" />
+            <!-- 京东 -->
+            <favorite 
+                screen="3" 
+                packageName="com.jingdong.app.mall" 
+                className="com.jingdong.app.mall.main.MainActivity" />
+            <!-- vip.com -->
+            <favorite 
+                screen="4" 
+                packageName="com.achievo.vipshop" 
+                className="com.achievo.vipshop.activity.LodingActivity" />
+            <!-- Tencent Video -->
+            <favorite 
+                screen="5" 
+                packageName="com.tencent.qqlive" 
+                className="com.tencent.qqlive.ona.activity.SplashHomeActivity" />
+            <!-- 好看视频 -->
+            <favorite 
+                screen="6" 
+                packageName="com.baidu.haokan" 
+                className="com.baidu.haokan.app.activity.splash.FakeSplashActivity" />
+            <!-- MeiTuan -->
+            <favorite 
+                screen="7" 
+                packageName="com.sankuai.meituan" 
+                className="com.sankuai.meituan.activity.PreloadedWelcome" />
+            <!-- Dianping -->
+            <favorite 
+                screen="8" 
+                packageName="com.dianping.v1" 
+                className="com.dianping.v1.NovaMainActivity" />
+            <!-- Weibo -->
+            <favorite 
+                screen="9" 
+                packageName="com.sina.weibo" 
+                className="com.sina.weibo.SplashActivity" />
+            <!-- WeChat -->
+            <favorite 
+                screen="10" 
+                packageName="com.tencent.mm" 
+                className="com.tencent.mm.ui.LauncherUI" />
+            <!-- QQ Music -->
+            <favorite 
+                screen="11" 
+                packageName="com.tencent.qqmusic" 
+                className="com.tencent.qqmusic.activity.AppStarterActivity" />
+        </folder>
+
+        <!-- XimalayaFM -->
+        <favorite 
+            screen="2" 
+            packageName="com.ximalaya.ting.android" 
+            className="com.ximalaya.ting.android.host.activity.WelComeActivity" 
+            x="1" 
+            y="0" />
+
+        <!-- Amap -->
+        <favorite 
+            screen="2" 
+            packageName="com.autonavi.minimap" 
+            className="com.autonavi.map.activity.SplashActivity" 
+            x="2" 
+            y="0" />
+
+        <!-- 拼多多 -->
+        <favorite 
+            screen="2" 
+            packageName="com.xunmeng.pinduoduo" 
+            className="com.xunmeng.pinduoduo.ui.activity.MainFrameActivity" 
+            x="3" 
+            y="0" />
+
+        <!-- Booking.com for Samsung -->
+        <favorite 
+            screen="2" 
+            packageName="com.booking" 
+            className="com.booking.startup.HomeActivity"
+            x="0" 
+            y="1" />
+
+        <!-- UC Browser -->
+        <favorite 
+            screen="2" 
+            packageName="com.UCMobile" 
+            className="com.UCMobile.main.UCMobile" 
+            x="1" 
+            y="1" />
+
+        <!-- Music -->
+        <favorite 
+            screen="2" 
+            packageName="com.banqu.samsung.music" 
+            className="com.banqu.music.WelcomeActivity" 
+            x="2" 
+            y="1" />
+
+        <!-- Shopping -->
+        <favorite 
+            screen="2" 
+            packageName="com.fanli.android.fans" 
+            className="com.fanli.android.basicarc.ui.activity.SplashActivity" 
+            x="3" 
+            y="1" />
+
+        <!-- Baidu netDisk -->
+        <favorite 
+            screen="2" 
+            packageName="com.baidu.netdisk.samsung" 
+            className="com.baidu.netdisk.ui.DefaultMainActivity" 
+            x="0" 
+            y="2" />
+
+        <!-- 三星网上商城 -->
+        <favorite 
+            screen="2" 
+            packageName="com.jv.samsungeshop" 
+            className="com.jv.samsungeshop.ui.startup.SplashActivity" 
+            x="1" 
+            y="2" />
+
+    </home>
+
+
+    <hotseat>
+        <!-- Phone -->
+        <favorite 
+            screen="0" 
+            packageName="com.samsung.android.dialer" 
+            className="com.samsung.android.dialer.DialtactsActivity" />
+
+        <!-- Messages -->
+        <favorite 
+            screen="1" 
+            packageName="com.samsung.android.messaging" 
+            className="com.android.mms.ui.ConversationComposer" />
+
+        <!-- Samsung Internet -->
+        <favorite 
+            screen="2" 
+            packageName="com.sec.android.app.sbrowser" 
+            className="com.sec.android.app.sbrowser.SBrowserMainActivity" />
+
+        <!-- Camera -->
+        <favorite 
+            screen="3" 
+            packageName="com.sec.android.app.camera" 
+            className="com.sec.android.app.camera.Camera" />
+
+    </hotseat>
+
+</favorites>

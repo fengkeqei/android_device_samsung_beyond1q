@@ -16,11 +16,15 @@
          handshake in software, so AP-mode SAE works even though the driver
          reports no NL80211_ATTR_MAX_NUM_AKM_SUITES. -->
     <bool name="config_wifi_softap_sae_supported">true</bool>
-    <!-- WiFi 6 (802.11ax) hotspot (SOFTAP_FEATURE_IEEE80211_AX): reverted to
-         false. The BCM4375 does 11ax on the STA side (client links at 11ax),
-         but cfg80211 advertises no HE PHY for this radio and OneUI on S10
-         never offered a Wi-Fi 6 hotspot either, so AP-side 11ax is not a real
-         capability. Enabling the flag only made Settings show a Wi-Fi 6
-         toggle whose network still came up as 11ac. -->
-    <bool name="config_wifiSoftapIeee80211axSupported">false</bool>
+    <!-- WiFi 6 (802.11ax) hotspot (SOFTAP_FEATURE_IEEE80211_AX): the BCM4375
+         is 11ax-capable on both STA and AP (stock OneUI serves a Wi-Fi 6
+         hotspot from the same radio, verified on device), so fold the
+         framework flag back on. The earlier "came up as 11ac" observation
+         predates the HE-capable hostapd; with the flag on, HostapdHal
+         requests 80211AX and the vendor hostapd serves HE. -->
+    <bool name="config_wifiSoftapIeee80211axSupported">true</bool>
+    <!-- 802.11ac (VHT) SoftAP on 5GHz: the same BCM4375 radio serves VHT AP in
+         stock OneUI, and HE operation on 5GHz builds on VHT. AOSP defaults this
+         to false in ServiceWifiResources. -->
+    <bool name="config_wifi_softap_ieee80211ac_supported">true</bool>
 </resources>

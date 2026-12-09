@@ -5,10 +5,15 @@
 # quota/reservedsize/check removed: on 4.14 the tune2fs path (prjquota) and the
 # fsck pass both fail and fs_mgr_mount_all returns FAIL(-1), which suppresses the
 # 'nonencrypted' trigger -> class_start main never runs -> zygote never forks.
-/dev/block/bootdevice/by-name/userdata                  /data                  ext4    noatime,nosuid,nodev,noauto_da_alloc,discard,journal_checksum,data=ordered          latemount,wait
+/dev/block/bootdevice/by-name/userdata                  /data                  ext4    noatime,nosuid,nodev,noauto_da_alloc,discard,journal_checksum,data=ordered,inlinecrypt          latemount,wait,fileencryption=ice
 /dev/block/bootdevice/by-name/persist                   /mnt/vendor/persist    ext4    noatime,nosuid,nodev,noauto_da_alloc,discard,journal_checksum,data=ordered,errors=panic          wait,check
 /dev/block/bootdevice/by-name/misc                      /misc                  emmc    defaults                                                                                         defaults,first_stage_mount
 /dev/block/bootdevice/by-name/cache                     /cache                 ext4    noatime,nosuid,nodev,noauto_da_alloc,discard,journal_checksum,data=ordered,errors=panic          wait,check
+# ZRAM swap. mmd (Managed Memory Daemon) is not built into this image, so zram is
+# set up by the Android-standard `swapon_all` init builtin (triggered from
+# init.beyond1q.rc). fs_mgr uses zramsize to size /sys/block/zram0/disksize, then
+# mkswap + swapon it. 50% of RAM (~4 GB on this 8 GB device), lz4 by default.
+/dev/block/zram0                                        none                   swap    defaults                                                                                         zramsize=50%
 # apnhlos holds ALL the firmware blobs (adsp/modem/cdsp/slpi/ipa_fws/gpu).
 # It MUST be mounted: without it every firmware_class load fails and the IPA
 # driver panics (ipa3_load_ipa_fw -> ipa_assert -> BUG() -> kernel panic),

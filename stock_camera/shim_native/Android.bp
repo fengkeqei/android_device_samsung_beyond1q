@@ -1,0 +1,10 @@
+cc_library_shared {
+    name: "libcamshim",
+    srcs: ["camshim.cpp"],
+    shared_libs: [
+        "libandroid",
+        "liblog",
+    ],
+    header_libs: ["jni_headers"],
+    cflags: ["-Wno-unused-parameter"],
+}

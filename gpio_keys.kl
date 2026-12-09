@@ -1,0 +1,14 @@
+# Uwu beyond1q: gpio_keys key layout.
+#
+# The Bixby key is wired to gpio-keys and reports Linux scancode 0x2bf (703).
+# AOSP's Generic.kl has no mapping for 703 and no Samsung framework is present
+# to translate it, so the key was dead. Map it to KEYCODE_ASSIST: PhoneWindow-
+# Manager.interceptKeyBeforeQueueing() launches the default assistant on
+# ASSIST down (Bixby is the assistant button on stock, so this keeps the
+# familiar behaviour). Change ASSIST to CAMERA / VOICE_ASSIST / etc. here to
+# remap it without touching the framework.
+#
+# A device-specific key layout replaces Generic.kl for this device, so the
+# volume-up key that lives on the same input device must be listed as well.
+key 115   VOLUME_UP
+key 703   ASSIST

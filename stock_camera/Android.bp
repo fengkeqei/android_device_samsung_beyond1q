@@ -1,0 +1,47 @@
+//
+// beyond1q: the stock SamsungCamera APK from the SM-G9730 Android 12 firmware.
+//
+// It is imported presigned on purpose:
+//   - the APK already carries the appended classes4.dex (the 34
+//     com.samsung.android.* framework shims) and is signed with the platform
+//     key, so Soong must not re-sign it -- re-signing would strip the v2/v3
+//     signature that the platform-key grant depends on and, more importantly,
+//     the extra dex would be lost if Soong rebuilt only classes.dex..N.dex.
+//   - AOSP forbids shipping an .apk through PRODUCT_COPY_FILES
+//     ("Prebuilt apk found in PRODUCT_COPY_FILES: ... use BUILD_PREBUILT
+//     instead"), so it has to be a module.
+//
+// dex_preopt is off: the APK is 40 MB of mostly self-contained Samsung code and
+// preopting it in every build costs minutes for a package that is still being
+// brought up; the app runs on the verify filter until it is made to work.
+android_app_import {
+    name: "SamsungCamera",
+    apk: "SamsungCamera-signed.apk",
+    presigned: true,
+    // targetSdkVersion 31 + presigned: the build refuses to touch this APK at
+    // all (check_prebuilt_presigned_apk.py), so mark it preprocessed. That also
+    // keeps the appended classes4.dex and the platform-key v2/v3 signature
+    // exactly as generated.
+    preprocessed: true,
+    privileged: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+// Stock Samsung FilterProvider (the filter catalogue the camera app talks to),
+// repacked with a small classes2.dex that supplies the Samsung framework
+// feature classes AOSP does not have (SemCscFeature, SemFloatingFeature,
+// SemGateConfig). Without them the provider crashes on startup with
+// NoClassDefFoundError, and the camera's UI thread blocks in acquireProvider
+// long enough to ANR. Installed to /system/app/FilterProvider like the stock
+// image ships it.
+android_app_import {
+    name: "FilterProvider",
+    apk: "filterprovider/FilterProvider.apk",
+    presigned: true,
+    preprocessed: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}

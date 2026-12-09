@@ -12,8 +12,22 @@ dalvik.vm.heaptargetutilization=0.75
 dalvik.vm.heapminfree=512k
 dalvik.vm.heapmaxfree=8m
 
-# Avium beyond1q: enable full RIL/IPC logging (hex dump in radio buffer).
+# Uwu beyond1q: enable full RIL/IPC logging (hex dump in radio buffer).
 # libsec-ril reads these at startup and forwards the level to the modem CP;
 # required to diagnose modem IPC framing issues (e.g. "IPC message N truncated").
 ro.vendor.boot.debug_level=0x4948
 ro.vendor.boot.cp_debug_level=0x4948
+
+# beyond1q: the sm8150 vendor exposes its hardware video encoders only as OMX
+# components (OMX.qcom.video.encoder.*). AOSP drops OMX surface encoders once
+# Codec2 provides an input surface, which leaves just the software C2 encoder
+# (max 2560x2560 / 12 Mbps) and makes 4K recording impossible. MediaRecorder
+# builds its own input surface from the selected codec, so allow them back.
+ro.media.allow_omx_surface_encoders=1
+
+# Camera/video recording: Samsung audio HAL expects these for capture processing.
+# Without them the raw mic path runs ~20 dB hot and the record noise suppression
+# (PreProcess_RA / samsungrecordMIC) never engages.
+persist.vendor.audio.fluence.voicerec=true
+persist.vendor.audio.fluence.audiorec=true
+persist.vendor.audio.dualmic.config=endfire
