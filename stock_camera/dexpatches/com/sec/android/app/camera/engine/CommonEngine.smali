@@ -496,9 +496,15 @@
     invoke-virtual {v0, v1}, Lcom/sec/android/app/camera/engine/request/RequestQueue;->addRequest(Lcom/sec/android/app/camera/engine/request/RequestId;)V
 
     .line 2048
+    # aosp-port: cancelled stitching capture must drop the pending MediaStore
+    # row, not publish it; deleting avoids a dangling empty entry.
     iget-object v0, p0, Lcom/sec/android/app/camera/engine/CommonEngine;->mCameraContext:Lcom/sec/android/app/camera/interfaces/CameraContext;
 
     invoke-interface {v0}, Lcom/sec/android/app/camera/interfaces/CameraContext;->getApplicationContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
 
     move-result-object v0
 
@@ -508,17 +514,11 @@
 
     move-result-object v1
 
-    iget-object v2, p0, Lcom/sec/android/app/camera/engine/CommonEngine;->mLastContentData:Lcom/sec/android/app/camera/engine/LastContentData;
+    const/4 v2, 0x0
 
-    invoke-virtual {v2}, Lcom/sec/android/app/camera/engine/LastContentData;->getContentUriForReading()Landroid/net/Uri;
+    const/4 v3, 0x0
 
-    move-result-object v2
-
-    new-instance v3, Landroid/content/ContentValues;
-
-    invoke-direct {v3}, Landroid/content/ContentValues;-><init>()V
-
-    invoke-static {v0, v1, v2, v3}, Lcom/sec/android/app/camera/util/DatabaseUtil;->updateToDb(Landroid/content/Context;Landroid/net/Uri;Landroid/net/Uri;Landroid/content/ContentValues;)V
+    invoke-virtual {v0, v1, v2, v3}, Landroid/content/ContentResolver;->delete(Landroid/net/Uri;Ljava/lang/String;[Ljava/lang/String;)I
 
     .line 2049
     iget-object p0, p0, Lcom/sec/android/app/camera/engine/CommonEngine;->mLastContentData:Lcom/sec/android/app/camera/engine/LastContentData;
@@ -2936,6 +2936,11 @@
             "handler"
         }
     .end annotation
+
+    # aosp-port: SecEffectProcessor's native setup dereferences a null function
+    # pointer in libcamera_effect_processor_jni.so on AOSP and SIGSEGVs (Food
+    # mode). Filters/effects are skipped in this port, so skip creation.
+    return-void
 
     .line 322
     iget-object v0, p0, Lcom/sec/android/app/camera/engine/CommonEngine;->mEffectController:Lcom/sec/android/app/camera/engine/EffectController;

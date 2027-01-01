@@ -2000,7 +2000,7 @@
 
     sget-object v0, Lcom/sec/android/app/camera/interfaces/InternalEngine$TakePictureType;->PROCESSING_POST:Lcom/sec/android/app/camera/interfaces/InternalEngine$TakePictureType;
 
-    if-eq p1, v0, :cond_9e
+    if-eq p1, v0, :cond_8f
 
     .line 272
     :cond_8f

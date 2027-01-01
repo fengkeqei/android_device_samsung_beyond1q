@@ -1,4 +1,7 @@
 # Beyond1q device makefile
+# Face Unlock (uwuSense, rebranded from ParanoidSense/co.aospa.sense) stays
+# enabled; vendor/custom/config/common.mk installs it when
+# TARGET_FACE_UNLOCK_SUPPORTED is true.
 $(call inherit-product, device/samsung/sm8150-common/device.mk)
 
 # bcmdhd PCIe runtime PM fix (Round 60): BCM4375 D3 resume skips RX ring
@@ -105,4 +108,7 @@ PRODUCT_COPY_FILES += \
     vendor/samsung/sm8150-common/proprietary/vendor/lib/libOmxVdec.so:$(TARGET_COPY_OUT_VENDOR)/lib/libOmxVdec.so \
     vendor/samsung/sm8150-common/proprietary/vendor/lib64/libOmxVdec.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libOmxVdec.so \
     vendor/samsung/sm8150-common/proprietary/vendor/lib/libarbitrarybytes.so:$(TARGET_COPY_OUT_VENDOR)/lib/libarbitrarybytes.so \
-    vendor/samsung/sm8150-common/proprietary/vendor/lib64/libarbitrarybytes.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libarbitrarybytes.so \
+    vendor/samsung/sm8150-common/proprietary/vendor/lib64/libarbitrarybytes.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libarbitrarybytes.so
+
+# WeChat Soter / Alipay IFAA fingerprint payment services.
+$(call inherit-product, device/samsung/beyond1q/uwu_payment/uwu_payment.mk)

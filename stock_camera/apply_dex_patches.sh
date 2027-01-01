@@ -71,6 +71,18 @@ cp "$HERE/dexpatches/com/sec/android/app/camera/layer/keyscreen/zoom/ZoomLensLis
 # Keep JPEG but drop the uncompressed YUV picture-callback stream.
 cp "$HERE/dexpatches/com/samsung/android/camera/core2/maker/AutoBeautyPhotoMaker.smali" \
    "$WORK/d2/com/samsung/android/camera/core2/maker/AutoBeautyPhotoMaker.smali"
+# Night: drop the uncompressed YUV picture-callback stream (5 streams -> 4).
+cp "$HERE/dexpatches/com/samsung/android/camera/core2/maker/SuperNightPhotoMaker.smali" \
+   "$WORK/d2/com/samsung/android/camera/core2/maker/SuperNightPhotoMaker.smali"
+# Pro: drop the RAW stream that CHI's default usecase rejects (0x20).
+cp "$HERE/dexpatches/com/samsung/android/camera/core2/maker/ProPhotoMaker.smali" \
+   "$WORK/d2/com/samsung/android/camera/core2/maker/ProPhotoMaker.smali"
+# Slow motion: drop previewCb 0x23, unsupported by the high-speed usecase.
+cp "$HERE/dexpatches/com/samsung/android/camera/core2/maker/SlowMotionVideoMaker.smali" \
+   "$WORK/d2/com/samsung/android/camera/core2/maker/SlowMotionVideoMaker.smali"
+# Pro video: skip mic level monitor so the MediaRecorder AudioRecord can start.
+cp "$HERE/dexpatches/com/sec/android/app/camera/shootingmode/pro/ProVideoPresenter.smali" \
+   "$WORK/d2/com/sec/android/app/camera/shootingmode/pro/ProVideoPresenter.smali"
 # Preview capture: skip dynamic-shot options without any picture target.
 cp "$HERE/dexpatches/com/samsung/android/camera/core2/device/CamDeviceRepeatingStatePreview.smali" \
    "$WORK/d2/com/samsung/android/camera/core2/device/CamDeviceRepeatingStatePreview.smali"
@@ -168,6 +180,13 @@ cp "$HERE/dexpatches/com/sec/android/app/camera/util/GalleryIntentHelper.smali" 
 cp "$HERE/dexpatches/com/sec/android/app/camera/CommandReceiver.smali" \
    "$WORK/d2/com/sec/android/app/camera/CommandReceiver.smali"
 
+# Motion photo: use the APK's built-in LocalComposer (no Samsung Apex service
+# on AOSP) and prepare the store request for post-processing captures too.
+mkdir -p "$WORK/d2/com/samsung/android/apex/motionphoto/composer"
+cp "$HERE/dexpatches/com/samsung/android/apex/motionphoto/composer/SemMotionPhotoComposer\$Factory.smali" \
+   "$WORK/d2/com/samsung/android/apex/motionphoto/composer/SemMotionPhotoComposer\$Factory.smali"
+cp "$HERE/dexpatches/com/sec/android/app/camera/engine/MotionPhotoController.smali" \
+   "$WORK/d2/com/sec/android/app/camera/engine/MotionPhotoController.smali"
 echo "== smali 重新汇编"
 "$JDK/java" -Xmx6g -jar "$HERE/tools/smali.jar" a "$WORK/d1" -o "$WORK/classes.dex" >/dev/null
 "$JDK/java" -Xmx6g -jar "$HERE/tools/smali.jar" a "$WORK/d2" -o "$WORK/classes2.dex" >/dev/null

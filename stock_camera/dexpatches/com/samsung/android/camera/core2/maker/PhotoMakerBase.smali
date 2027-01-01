@@ -2303,6 +2303,10 @@
 
     invoke-direct {v2, v3, v5, p0}, Lcom/samsung/android/camera/core2/container/SessionConfig$ImageCbConfig;-><init>(ILandroid/util/Size;Ljava/lang/Integer;)V
 
+    # aosp-port: drop the uncompressed YUV picture-callback stream; CHI's default
+    # usecase rejects the resulting 5-stream configuration.
+    const/4 v2, 0x0
+
     invoke-direct {v0, v1, v2, v4}, Lcom/samsung/android/camera/core2/container/SessionConfig$PicCbConfigCollector;-><init>(Lcom/samsung/android/camera/core2/container/SessionConfig$ImageCbConfig;Lcom/samsung/android/camera/core2/container/SessionConfig$ImageCbConfig;Lcom/samsung/android/camera/core2/container/SessionConfig$ImageCbConfig;)V
 
     return-object v0
@@ -2633,6 +2637,10 @@
 
     invoke-direct {v2, v3, v5, p0}, Lcom/samsung/android/camera/core2/container/SessionConfig$ImageCbConfig;-><init>(ILandroid/util/Size;Ljava/lang/Integer;)V
 
+    # aosp-port: drop the uncompressed YUV picture-callback stream; CHI's default
+    # usecase rejects the resulting 5-stream configuration.
+    const/4 v2, 0x0
+
     invoke-direct {v0, v1, v2, v4}, Lcom/samsung/android/camera/core2/container/SessionConfig$PicCbConfigCollector;-><init>(Lcom/samsung/android/camera/core2/container/SessionConfig$ImageCbConfig;Lcom/samsung/android/camera/core2/container/SessionConfig$ImageCbConfig;Lcom/samsung/android/camera/core2/container/SessionConfig$ImageCbConfig;)V
 
     return-object v0
@@ -2748,6 +2756,10 @@
     iget-object p0, p0, Lcom/samsung/android/camera/core2/maker/PhotoMakerBase;->mThirdUnCompPicCbOption:Ljava/lang/Integer;
 
     invoke-direct {v2, v3, v5, p0}, Lcom/samsung/android/camera/core2/container/SessionConfig$ImageCbConfig;-><init>(ILandroid/util/Size;Ljava/lang/Integer;)V
+
+    # aosp-port: drop the uncompressed YUV picture-callback stream; CHI's default
+    # usecase rejects the resulting 5-stream configuration.
+    const/4 v2, 0x0
 
     invoke-direct {v0, v1, v2, v4}, Lcom/samsung/android/camera/core2/container/SessionConfig$PicCbConfigCollector;-><init>(Lcom/samsung/android/camera/core2/container/SessionConfig$ImageCbConfig;Lcom/samsung/android/camera/core2/container/SessionConfig$ImageCbConfig;Lcom/samsung/android/camera/core2/container/SessionConfig$ImageCbConfig;)V
 

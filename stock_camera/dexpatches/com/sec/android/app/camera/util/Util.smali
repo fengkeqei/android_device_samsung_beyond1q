@@ -925,44 +925,8 @@
         }
     .end annotation
 
-    const-string/jumbo v0, "sys.mdniecontrolservice.mscon"
-
-    .line 382
-    invoke-static {v0}, Landroid/os/SemSystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v0
-
-    const-string/jumbo v1, "true"
-
-    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-nez v0, :cond_20
-
-    const-string v0, "mDNIe"
-
-    .line 383
-    invoke-virtual {p0, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
-
-    move-result-object p0
-
-    check-cast p0, Lcom/samsung/android/hardware/display/SemMdnieManager;
-
-    if-eqz p1, :cond_1c
-
-    const/4 p1, 0x4
-
-    goto :goto_1d
-
-    :cond_1c
-    const/4 p1, 0x0
-
-    .line 384
-    :goto_1d
-    invoke-virtual {p0, p1}, Lcom/samsung/android/hardware/display/SemMdnieManager;->setContentMode(I)Z
-
-    :cond_20
+    # Uwu beyond1q: there is no Samsung mdnie system service on AOSP.  Skip
+    # the lookup entirely instead of relying on sys.mdniecontrolservice.mscon.
     return-void
 .end method
 

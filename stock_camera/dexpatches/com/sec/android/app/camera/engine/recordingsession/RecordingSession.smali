@@ -2607,8 +2607,19 @@
     .line 528
     iget-object p0, p0, Lcom/sec/android/app/camera/engine/recordingsession/RecordingSession;->mMediaRecorder:Landroid/media/MediaRecorder;
 
+    # aosp-port: Super Slow Motion calls updateOrientationHint() while the
+    # MediaRecorder is already in the STARTED state; setOrientationHint() is
+    # only legal before start() and throws IllegalStateException, which killed
+    # the camera process on the record tap. The orientation is still stored in
+    # mFileInfo above, so a rejected hint is harmless.
+    :try_start_cam_hint
     invoke-virtual {p0, p1}, Landroid/media/MediaRecorder;->setOrientationHint(I)V
+    :try_end_cam_hint
+    .catch Ljava/lang/IllegalStateException; {:try_start_cam_hint .. :try_end_cam_hint} :catch_cam_hint
 
+    return-void
+
+    :catch_cam_hint
     return-void
 .end method
 

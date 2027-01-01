@@ -23,7 +23,9 @@
 PRODUCT_PACKAGES += \
     SamsungCamera \
     FilterProvider \
-    libcamshim
+    libcamshim \
+    libexifa.camera.samsung \
+    libjpega.camera.samsung
 
 PRODUCT_COPY_FILES += \
     device/samsung/beyond1q/stock_camera/framework/semextendedformat.jar:$(TARGET_COPY_OUT_SYSTEM)/framework/semextendedformat.jar \
@@ -64,16 +66,17 @@ PRODUCT_COPY_FILES += \
     device/samsung/beyond1q/stock_camera/lib64/libapex_cmn.so:$(TARGET_COPY_OUT_SYSTEM)/lib64/libapex_cmn.so \
     device/samsung/beyond1q/stock_camera/lib64/libapex_intf.so:$(TARGET_COPY_OUT_SYSTEM)/lib64/libapex_intf.so \
     device/samsung/beyond1q/stock_camera/lib64/libapex_jni.media.samsung.so:$(TARGET_COPY_OUT_SYSTEM)/lib64/libapex_jni.media.samsung.so \
+    device/samsung/beyond1q/stock_camera/lib64/libapex_utils.so:$(TARGET_COPY_OUT_SYSTEM)/lib64/libapex_utils.so \
+    device/samsung/beyond1q/stock_camera/lib64/libSEF.quram.so:$(TARGET_COPY_OUT_SYSTEM)/lib64/libSEF.quram.so \
+    device/samsung/beyond1q/stock_camera/lib64/libapex_audio_compat.so:$(TARGET_COPY_OUT_SYSTEM)/lib64/libapex_audio_compat.so \
     device/samsung/beyond1q/stock_camera/lib64/libbeautyshot.arcsoft.so:$(TARGET_COPY_OUT_SYSTEM)/lib64/libbeautyshot.arcsoft.so \
     device/samsung/beyond1q/stock_camera/lib64/libcore2nativeutil.camera.samsung.so:$(TARGET_COPY_OUT_SYSTEM)/lib64/libcore2nativeutil.camera.samsung.so \
-    device/samsung/beyond1q/stock_camera/lib64/libexifa.camera.samsung.so:$(TARGET_COPY_OUT_SYSTEM)/lib64/libexifa.camera.samsung.so \
     device/samsung/beyond1q/stock_camera/lib64/libfacialrestoration.arcsoft.so:$(TARGET_COPY_OUT_SYSTEM)/lib64/libfacialrestoration.arcsoft.so \
     device/samsung/beyond1q/stock_camera/lib64/libheifcapture.so:$(TARGET_COPY_OUT_SYSTEM)/lib64/libheifcapture.so \
     device/samsung/beyond1q/stock_camera/lib64/libhigh_dynamic_range.arcsoft.so:$(TARGET_COPY_OUT_SYSTEM)/lib64/libhigh_dynamic_range.arcsoft.so \
     device/samsung/beyond1q/stock_camera/lib64/libhigh_res.arcsoft.so:$(TARGET_COPY_OUT_SYSTEM)/lib64/libhigh_res.arcsoft.so \
     device/samsung/beyond1q/stock_camera/lib64/libimage_enhancement.arcsoft.so:$(TARGET_COPY_OUT_SYSTEM)/lib64/libimage_enhancement.arcsoft.so \
     device/samsung/beyond1q/stock_camera/lib64/libimagecodec.quram.so:$(TARGET_COPY_OUT_SYSTEM)/lib64/libimagecodec.quram.so \
-    device/samsung/beyond1q/stock_camera/lib64/libjpega.camera.samsung.so:$(TARGET_COPY_OUT_SYSTEM)/lib64/libjpega.camera.samsung.so \
     device/samsung/beyond1q/stock_camera/lib64/libjpegsq.media.samsung.so:$(TARGET_COPY_OUT_SYSTEM)/lib64/libjpegsq.media.samsung.so \
     device/samsung/beyond1q/stock_camera/lib64/liblow_light_hdr.arcsoft.so:$(TARGET_COPY_OUT_SYSTEM)/lib64/liblow_light_hdr.arcsoft.so \
     device/samsung/beyond1q/stock_camera/lib64/libmpbase.so:$(TARGET_COPY_OUT_SYSTEM)/lib64/libmpbase.so \
@@ -114,3 +117,25 @@ PRODUCT_COPY_FILES += \
 # camera setup fails after the shooting-mode stage.
 PRODUCT_COPY_FILES += \
     device/samsung/beyond1q/stock_camera/etc/floating_feature.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/floating_feature.xml
+
+# Stock camera motion-photo (AQUX / Apex) helper. 32-bit apexserver and its
+# libs come from the SM-G9730 Android 12 system image; libamex.so in apex32/
+# is patched with `patchelf --add-needed libapex_audio_compat.so` (32-bit build
+# of shim_native/apex_compat.cpp). apexserver lives in /vendor/bin (32-bit
+# vendor binary: its 32-bit libs are under /vendor/lib, the stock rc path is
+# /vendor/bin and the vendor sepolicy can label it). The init service is
+# defined in init.beyond1q.rc but stays `disabled` until the BufferForwarder
+# OOM is fixed (see apex32/README.txt).
+#
+# libapex_cmn.so, libapex_utils.so, libpadm.so and libsavscmn.so are already
+# installed to vendor/lib by the proprietary-files.txt prebuilt modules
+# (vendor/samsung/sm8150-common), so they are intentionally not copied here:
+# a second PRODUCT_COPY_FILES rule for the same target aborts kati with
+# "overriding commands for target .../vendor/lib/libapex_cmn.so".
+PRODUCT_COPY_FILES += \
+    device/samsung/beyond1q/stock_camera/apex32/apexserver:$(TARGET_COPY_OUT_VENDOR)/bin/apexserver \
+    device/samsung/beyond1q/stock_camera/apex32/libamex.so:$(TARGET_COPY_OUT_VENDOR)/lib/libamex.so \
+    device/samsung/beyond1q/stock_camera/apex32/libapex_audio_compat.so:$(TARGET_COPY_OUT_VENDOR)/lib/libapex_audio_compat.so \
+    device/samsung/beyond1q/stock_camera/apex32/libapex_client.so:$(TARGET_COPY_OUT_VENDOR)/lib/libapex_client.so \
+    device/samsung/beyond1q/stock_camera/apex32/libapex_intf.so:$(TARGET_COPY_OUT_VENDOR)/lib/libapex_intf.so \
+    device/samsung/beyond1q/stock_camera/apex32/libSEF.quram.so:$(TARGET_COPY_OUT_VENDOR)/lib/libSEF.quram.so

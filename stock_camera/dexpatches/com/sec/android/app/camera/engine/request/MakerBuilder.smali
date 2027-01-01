@@ -563,16 +563,9 @@
 
     move-result p0
 
-    if-nez p0, :cond_11
-
-    .line 125
-    sget-object p0, Lcom/samsung/android/camera/core2/maker/MakerFactory;->MAKER_AUTO_PHOTO:Ljava/lang/Class;
-
-    return-object p0
-
-    .line 127
-    :cond_11
-    sget-object p0, Lcom/samsung/android/camera/core2/maker/MakerFactory;->MAKER_BEAUTY_PHOTO:Ljava/lang/Class;
+    # aosp-port: AUTO_PHOTO / BEAUTY_PHOTO ask for an extra uncompressed YUV
+    # snapshot stream that CHI rejects (5 streams); use the 4-stream maker.
+    sget-object p0, Lcom/samsung/android/camera/core2/maker/MakerFactory;->MAKER_AUTO_BEAUTY_PHOTO:Ljava/lang/Class;
 
     return-object p0
 .end method
@@ -581,7 +574,7 @@
     .registers 1
 
     .line 130
-    sget-object p0, Lcom/samsung/android/camera/core2/maker/MakerFactory;->MAKER_AUTO_PHOTO:Ljava/lang/Class;
+    sget-object p0, Lcom/samsung/android/camera/core2/maker/MakerFactory;->MAKER_AUTO_BEAUTY_PHOTO:Ljava/lang/Class;
 
     return-object p0
 .end method
@@ -786,8 +779,13 @@
 
     .line 117
     # aosp-port: dual bokeh needs Samsung's virtual dual camera 21, which the
-    # AOSP provider does not expose.  Single-sensor bokeh works with camera 0.
-    sget-object p0, Lcom/samsung/android/camera/core2/maker/MakerFactory;->MAKER_SINGLE_BOKEH_PHOTO:Ljava/lang/Class;
+    # AOSP provider does not expose.  Single-sensor bokeh (SingleBokehPhotoMaker)
+    # still needs the uncompressed YUV snapshot stream for its post-processing
+    # chain, which CHI's four-stream usecase cannot provide, so portrait shots
+    # never reach PICTURE.  Fall back to AutoBeautyPhotoMaker, the same
+    # four-stream maker that already saves photos in auto mode: portrait mode
+    # produces a normal photo (no bokeh) instead of no file at all.
+    sget-object p0, Lcom/samsung/android/camera/core2/maker/MakerFactory;->MAKER_AUTO_BEAUTY_PHOTO:Ljava/lang/Class;
 
     return-object p0
 .end method
@@ -796,7 +794,9 @@
     .registers 1
 
     .line 118
-    sget-object p0, Lcom/samsung/android/camera/core2/maker/MakerFactory;->MAKER_SINGLE_BOKEH_PHOTO:Ljava/lang/Class;
+    # aosp-port: see lambda$initializeMakerMap$5.  Front portrait has the same
+    # YUV-snapshot deadlock, so use the four-stream AutoBeautyPhotoMaker too.
+    sget-object p0, Lcom/samsung/android/camera/core2/maker/MakerFactory;->MAKER_AUTO_BEAUTY_PHOTO:Ljava/lang/Class;
 
     return-object p0
 .end method
@@ -805,7 +805,10 @@
     .registers 1
 
     .line 119
-    sget-object p0, Lcom/samsung/android/camera/core2/maker/MakerFactory;->MAKER_SUPER_NIGHT_PHOTO:Ljava/lang/Class;
+    # aosp-port: the SuperNight post-processing chain never produces a PICTURE
+    # callback on AOSP (SequenceCondition is null), so fall back to the normal
+    # 4-stream photo maker; captures are saved without night enhancement.
+    sget-object p0, Lcom/samsung/android/camera/core2/maker/MakerFactory;->MAKER_AUTO_BEAUTY_PHOTO:Ljava/lang/Class;
 
     return-object p0
 .end method

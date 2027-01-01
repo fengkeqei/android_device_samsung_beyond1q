@@ -123,6 +123,10 @@ PRODUCT_SYSTEM_PROPERTIES += ro.opengles.version=196610
 ## Adreno 640 + AOSP RenderEngine (Kawase) can render these fine.
 PRODUCT_SYSTEM_PROPERTIES += ro.surface_flinger.supports_background_blur=1
 
+## beyond1q: allow the WM Shell "hide display cutout" feature to shrink the app
+## DisplayArea around the punch-hole (config_hideDisplayCutoutWithDisplayArea).
+PRODUCT_SYSTEM_PROPERTIES += ro.support_hide_display_cutout=true
+
 ## SoC identification. ro.board.platform is set by BoardConfig (msmnile);
 ## ro.soc.* is what Settings > About phone reads (Build.SOC_MODEL /
 ## Build.SOC_MANUFACTURER). SM8150 = Snapdragon 855 (Exynos-less SM-G9730).
@@ -159,7 +163,7 @@ TARGET_SCREEN_WIDTH := 1440
 ## the charger animation, the Settings extension that the top-level Settings
 ## tile links to (org.uwuaosp.settingsext.SettingsExtActivity -- the "uwuAOSP
 ## plus" entry), uwuClock / uwuAICore / uwuPrism / CatShare / LyricFetchExt /
-## MomentArc / ParanoidSense / TouchGestures, the Framework/Settings/NTP/captive
+## MomentArc / uwuSense (ex ParanoidSense) / TouchGestures, the Framework/Settings/NTP/captive
 ## RRO overlays, and -- through config/pixel.mk -- WITH_GMS plus the Pixel
 ## clocks/GSans/sounds/themepicker prebuilts.
 ##

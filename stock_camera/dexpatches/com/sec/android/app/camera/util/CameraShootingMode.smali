@@ -687,7 +687,8 @@
 
     if-le p0, v0, :aosp_ret
 
-    if-nez p1, :aosp_back
+    # if-eqz branches when facing == 0 (back); if-nez branches when non-zero.
+    if-eqz p1, :aosp_back
 
     const/4 p0, 0x1
 

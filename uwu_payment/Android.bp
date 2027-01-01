@@ -1,0 +1,53 @@
+//
+// Uwu beyond1q: Samsung/Tencent Soter + IFAA payment services.
+//
+// The stock Samsung SecSoterService / SoterSskdsSerivce APKs are re-signed
+// with the ROM platform key (they declare sharedUserId=android.uid.system),
+// and IfaaManagerService is rebuilt from the stock IfaaManagerServiceImpl
+// classes.dex plus a platform-key-signed classes2.dex (IFAAManagerWapper
+// replacement) and classes3.dex (vendor IFAA HIDL stubs). All three are
+// installed as privileged apps, with their dex files stored uncompressed.
+//
+android_app_import {
+    name: "UwuSecSoterService",
+    apk: "SecSoterService.apk",
+    presigned: true,
+    preprocessed: true,
+    privileged: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    name: "UwuSoterSskdsService",
+    apk: "SoterSskdsSerivce.apk",
+    presigned: true,
+    preprocessed: true,
+    privileged: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    name: "UwuIfaaManagerService",
+    apk: "IfaaManagerService.apk",
+    presigned: true,
+    preprocessed: true,
+    privileged: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    name: "UwuSkmsAgent",
+    apk: "SKMSAgent.apk",
+    presigned: true,
+    preprocessed: true,
+    privileged: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}

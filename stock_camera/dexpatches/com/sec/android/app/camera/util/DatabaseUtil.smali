@@ -845,6 +845,12 @@
 
     invoke-virtual {v0, p1, v1, v2, v2}, Landroid/content/ContentResolver;->update(Landroid/net/Uri;Landroid/content/ContentValues;Ljava/lang/String;[Ljava/lang/String;)I
 
+    # aosp-port: secUri is the same MediaStore row (no SecMediaProvider), and
+    # this row is already published by the update above. The stock second
+    # update with QUERY_ARG_MATCH_PENDING=1 matches 0 rows and MediaProvider
+    # throws SecurityException, crashing Panorama cancel.
+    return-void
+
     .line 224
     new-instance p1, Landroid/os/Bundle;
 

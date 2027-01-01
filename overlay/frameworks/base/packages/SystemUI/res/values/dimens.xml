@@ -1,14 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Icon vertical position tweak for beyond1q punch-hole panel.
+  beyond1q SystemUI dimen overrides (device overlay, merged at build time).
 
-  AOSP centers the status bar contents in status bar height (= cutout
-  height, 149px here). On stock One UI the icons sit ~3px lower. Since the
-  content area is centered, paddingTop of 6px shifts every child down by
-  exactly 6/2 = 3px while keeping the status bar height unchanged.
-
-  Portrait only: sm8150-common values-land keeps 0dp for landscape.
+  - status_bar_padding_top: 6px @ 460dpi -> 2.087dp (scales with resolution)
+  - status_bar_padding_end: 12px @ 460dpi -> 4.174dp (scales with resolution)
+  - qs_panel_padding_top: 300px @ 460dpi -> 104.348dp (scales with resolution)
 -->
 <resources>
-    <dimen name="status_bar_padding_top">6px</dimen>
+    <dimen name="status_bar_padding_top">2.087dp</dimen>
+    <dimen name="status_bar_padding_end">4.174dp</dimen>
+    <dimen name="qs_panel_padding_top">104.348dp</dimen>
 </resources>

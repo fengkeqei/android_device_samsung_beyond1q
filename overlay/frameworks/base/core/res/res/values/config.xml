@@ -1,29 +1,92 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Punch-hole (Infinity-O) cutout declaration for beyond1q.
+  beyond1q display cutout — DEFAULT (final, user-tuned 2026-12-11).
 
-  Stock One UI leaves config_mainBuiltInDisplayCutout empty and masks the
-  camera hole via its own SystemUI, so AOSP has no knowledge of the cutout
-  and status bar icons collide with the hole. Declare a top-right cutout.
-  Path value matches the LineageOS official beyond1lte tree (same panel):
-  203 x 96 px rectangle anchored at the right edge (@right).
-  Height 96: the real hole bottom edge, measured by the user against the
-  layout-bound line at status_bar_height (28dp @ 548dpi = 96px); the previous
-  149px (LineageOS beyond1lte value) pushed the status bar 53px deeper than
-  the physical hole, and the shade carrier row ended up inside the hole band.
+  Values baked from the uwu_tune tuner after the user accepted the look:
+    cutout width 204px, cutout height 150px (right edge)
+    status bar height portrait 152px
+    no black paint (fill=false), no mask, no display shrink
+  Companion SystemUI dimens (qs_panel_padding_top=300px,
+  status_bar_padding_end=12px, status_bar_padding_top=6px) live in
+  device/samsung/beyond1q/overlay/frameworks/base/packages/SystemUI/res/values/dimens.xml
+  and the status bar vertical offset default (12px) in SystemUI source.
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
 
-    <!-- The bounding path of the cutout region of the main built-in display,
-         in the display's native orientation, origin at top center.
-         Appending `@right` moves the origin to the top right corner. -->
-    <string translatable="false" name="config_mainBuiltInDisplayCutout">M 0,0 H -203 V 150 H 0 V 0 Z @right</string>
+    <!-- Right-edge cutout: 204px wide x 150px tall (px units, origin top-right). -->
+    <string translatable="false" name="config_mainBuiltInDisplayCutout">M 0,0 H -204 V 150 H 0 V 0 Z @right</string>
+    <string translatable="false" name="config_mainBuiltInDisplayCutoutRectApproximation">@string/config_mainBuiltInDisplayCutout</string>
 
-    <!-- Round icon mask. The launcher's themed (monochrome) icons are drawn as
-         circles, but the framework default config_icon_mask is a rounded
-         square, so the launch splash icon, app-drawer fallback icons and the
-         Settings icon stayed square. Apply one circular mask framework-wide so
-         every adaptive icon matches the home screen. -->
+    <!-- No black paint over the cutout. -->
+    <bool name="config_fillMainBuiltInDisplayCutout">false</bool>
+
+    <!-- Do not shrink/mask the logical display. -->
+    <bool name="config_maskMainBuiltInDisplayCutout">false</bool>
+    <bool name="config_hideDisplayCutoutWithDisplayArea">false</bool>
+
+    <!-- Status bar height (portrait) 152px @ 460dpi, expressed in dp so it
+         scales with the 2K/1080p/720p logical resolutions. -->
+    <dimen name="status_bar_height_portrait">52.87dp</dimen>
+    <dimen name="status_bar_height_landscape">28dp</dimen>
+
+    <!-- Round icon mask (unchanged). -->
     <string translatable="false" name="config_icon_mask">M 50,0 C 77.61,0 100,22.39 100,50 C 100,77.61 77.61,100 50,100 C 22.39,100 0,77.61 0,50 C 0,22.39 22.39,0 50,0 Z</string>
+
+    <!-- beyond1q: auto-brightness hysteresis. AOSP's config_ambientThresholdLevels is
+         empty, so the brightening/darkening thresholds collapse to the current ambient
+         lux and the few-lux noise of a dark room re-triggers auto-brightness every
+         couple of seconds (panel pumps between ~54% and ~77%). These percentages give
+         the curve a real deadband: below 10 lux the room must triple (or halve) before
+         the screen reacts; the deadband narrows as the scene gets brighter. -->
+    <integer-array name="config_ambientThresholdLevels">
+        <item>0</item>
+        <item>10</item>
+        <item>100</item>
+        <item>1000</item>
+        <item>10000</item>
+    </integer-array>
+    <integer-array name="config_ambientBrighteningThresholds">
+        <item>200</item>
+        <item>100</item>
+        <item>50</item>
+        <item>30</item>
+        <item>20</item>
+        <item>20</item>
+    </integer-array>
+    <integer-array name="config_ambientDarkeningThresholds">
+        <item>50</item>
+        <item>30</item>
+        <item>20</item>
+        <item>10</item>
+        <item>10</item>
+        <item>10</item>
+    </integer-array>
+
+    <!-- beyond1q: screen brightness hysteresis, on top of the ambient deadband. -->
+    <array name="config_screenThresholdLevels">
+        <item>0.1</item>
+        <item>0.3</item>
+        <item>0.6</item>
+        <item>1.0</item>
+    </array>
+    <integer-array name="config_screenBrighteningThresholds">
+        <item>100</item>
+        <item>50</item>
+        <item>30</item>
+        <item>20</item>
+        <item>20</item>
+    </integer-array>
+    <integer-array name="config_screenDarkeningThresholds">
+        <item>10</item>
+        <item>10</item>
+        <item>10</item>
+        <item>10</item>
+        <item>10</item>
+    </integer-array>
+
+    <!-- beyond1q: darker transitions settle for 12s (AOSP 8s) so a passing shadow
+         does not dim the screen; brightening stays at 4s for prompt response. -->
+    <integer name="config_autoBrightnessBrighteningLightDebounce">4000</integer>
+    <integer name="config_autoBrightnessDarkeningLightDebounce">12000</integer>
 
 </resources>
