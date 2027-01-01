@@ -4,10 +4,19 @@
 #<src>                                                  <mnt_point>            <type>  <mnt_flags and options>                                                                        <fs_mgr_flags>
 system                                                  /system                erofs   ro                                                                                     wait,logical,first_stage_mount
 vendor                                                  /vendor                erofs   ro                                                                                     wait,logical,first_stage_mount
-# quota/reservedsize/check removed: on 4.14 the tune2fs path (prjquota) and the
-# fsck pass both fail and fs_mgr_mount_all returns FAIL(-1), which suppresses the
-# 'nonencrypted' trigger -> class_start main never runs -> zygote never forks.
-/dev/block/bootdevice/by-name/userdata                  /data                  ext4    noatime,nosuid,nodev,noauto_da_alloc,discard,journal_checksum,data=ordered,inlinecrypt          latemount,wait,fileencryption=ice
+# /metadata lives on the OMR partition (5,120 PIT blocks = 20,971,200 B, 20 MiB):
+# beyond1q has no dedicated metadata partition, the Exynos 9825-r LineageOS tree
+# does exactly the same substitution (@metadata@ -> omr). Used by vold for the
+# metadata-encryption key store (/metadata/vold/metadata_encryption).
+# /metadata on omr is disabled for now: the first-stage mount of the OMR partition
+# hung before init second stage (watchdog reset at ~8.7 s). Re-enable as a
+# late-mount entry once the reason is understood.
+#/dev/block/platform/soc/1d84000.ufshc/by-name/omr       /metadata              ext4    noatime,nosuid,nodev,noauto_da_alloc,discard,journal_checksum,data=ordered,errors=panic          wait,first_stage_mount,formattable
+# /data switched to f2fs (matches the exynos9820 family): inlinecrypt + ICE,
+# metadata encryption (dm-default-key) with the key kept on /metadata.
+# quota/check/checkpoint=fs are handled by fsck.f2fs+fs_mgr for f2fs (the ext4
+# tune2fs prjquota path was what failed on this 4.14 kernel, not the f2fs one).
+/dev/block/bootdevice/by-name/userdata                  /data                  f2fs    noatime,nosuid,nodev,discard,reserve_root=32768,resgid=1065,fsync_mode=nobarrier,inlinecrypt          latemount,wait,check,quota,formattable,checkpoint=fs,fileencryption=ice,fscompress,readahead_size_kb=128
 /dev/block/bootdevice/by-name/persist                   /mnt/vendor/persist    ext4    noatime,nosuid,nodev,noauto_da_alloc,discard,journal_checksum,data=ordered,errors=panic          wait,check
 /dev/block/bootdevice/by-name/misc                      /misc                  emmc    defaults                                                                                         defaults,first_stage_mount
 /dev/block/bootdevice/by-name/cache                     /cache                 ext4    noatime,nosuid,nodev,noauto_da_alloc,discard,journal_checksum,data=ordered,errors=panic          wait,check
