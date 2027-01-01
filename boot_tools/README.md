@@ -163,3 +163,19 @@ vold(684) → "vaultkeeper: qseecomd is not ready" ×数百次
 | `artifacts/rom_dtb_tail_757773.bin` | ROM 的 DTB 表（2 段，被拒载的反例）|
 | `evidence/last_kmsg_f4.txt` | `boot_fixed4` 全量 last_kmsg（含内核 131 s 日志）|
 | `evidence/last_kmsg_f3b.txt` | `boot_fixed3` 被拒载的 last_kmsg（ABL 无 EBS）|
+
+## 九、OrangeFox 动态分区改造（Phase 4b，已实机验证 2027-01-02）
+
+`make_ofox_recovery.py` 把旧 fox_12.1 OrangeFox 镜像直接改造为支持 retrofit 动态分区，无需 A15 源码重建：
+
+```bash
+python3 device/samsung/beyond1q/boot_tools/make_ofox_recovery.py \
+    --template /path/to/orangeFoxrecovery.img \
+    --kernel   out/target/product/beyond1q/obj/KERNEL_OBJ/arch/arm64/boot/Image \
+    --dtb-tail device/samsung/beyond1q/boot_tools/artifacts/stock_dtb_tail_997113.bin \
+    --out      of_recovery_dynpart.img
+```
+
+- 配置模板：`ofox_recovery.fstab`（`system /system erofs ro wait,logical`、`vendor /vendor erofs ro wait,logical`）、`ofox_twrp.flags`（`/system`、`/vendor` 用裸名 + erofs）。
+- 实测（镜像 md5 `7b3f57203d6c95442a18b7989780b89d`，内核 `#19`）：OrangeFox R12 启动后 `twrp.super.symlinks_created=true`，`/dev/block/mapper/{system,vendor}` → `dm-0/dm-1`，`/system_root` 2820MB、`/vendor` 751MB 均为 erofs，`/super` 备份项 5255MB 自动出现。
+- 刷写注意：fastbootd 里 `fastboot reboot recovery` 不会冷启动新 recovery，需回系统后 `adb reboot recovery`；退出用 `setprop sys.powerctl "reboot,userrequested"`。
