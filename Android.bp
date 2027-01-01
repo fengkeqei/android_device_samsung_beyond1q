@@ -4,6 +4,26 @@ cc_library_shared {
     vendor: true,
 }
 
+// First-stage ramdisk + vendor fstab. Keeping one module with ramdisk_available
+// generates both /vendor/etc/fstab.qcom and the first-stage ramdisk copy
+// (ramdisk/system/etc/fstab.qcom).
+prebuilt_etc {
+    name: "fstab.qcom",
+    src: "fstab.qcom",
+    vendor: true,
+    ramdisk_available: true,
+}
+
+// Bootloader passes androidboot.fstab_suffix=default, so GetFstabPath() looks
+// for /system/etc/fstab.default in the first-stage ramdisk. Without DT fstab
+// (patched out of DTBO), first-stage uses this full fstab.
+prebuilt_etc {
+    name: "fstab.default",
+    src: "fstab.qcom",
+    vendor: true,
+    ramdisk_available: true,
+}
+
 // The BCM4375 runtime-PM helper and the Broadcom wl control tool are static
 // aarch64 ELF executables; they must be declared as prebuilt binaries because
 // PRODUCT_COPY_FILES rejects ELF files.
