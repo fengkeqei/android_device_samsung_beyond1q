@@ -56,6 +56,11 @@ PRODUCT_PACKAGES += \
 # 挪进 init_boot.img（设备无此分区，不刷），boot.img 即不含 ramdisk。
 PRODUCT_BUILD_INIT_BOOT_IMAGE := true
 
+# Retrofit dynamic partitions: system becomes a logical partition inside the
+# physical system partition (super). vendor stays physical for now.
+PRODUCT_USE_DYNAMIC_PARTITIONS := true
+PRODUCT_RETROFIT_DYNAMIC_PARTITIONS := true
+
 # privapp allowlist for the two lineageos signature|privileged permissions that
 # Settings/SystemUI request. vendor/lineage (PixelOS base) never inherits
 # vendor/custom/config/common.mk, so this file -- which lives there -- was never

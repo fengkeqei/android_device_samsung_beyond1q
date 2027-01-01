@@ -2,7 +2,7 @@
 # First-stage entries use the real ueventd path (no /dev/block/bootdevice symlink
 # exists yet before vendor init runs).
 #<src>                                                  <mnt_point>            <type>  <mnt_flags and options>                                                                        <fs_mgr_flags>
-/dev/block/platform/soc/1d84000.ufshc/by-name/system   /system                erofs   ro                                                                                     wait,first_stage_mount
+system                                                  /system                erofs   ro                                                                                     wait,logical,first_stage_mount
 /dev/block/platform/soc/1d84000.ufshc/by-name/vendor   /vendor                erofs   ro                                                                                     wait,first_stage_mount
 # quota/reservedsize/check removed: on 4.14 the tune2fs path (prjquota) and the
 # fsck pass both fail and fs_mgr_mount_all returns FAIL(-1), which suppresses the
