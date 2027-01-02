@@ -8,15 +8,22 @@ vendor                                                  /vendor                e
 # beyond1q has no dedicated metadata partition, the Exynos 9825-r LineageOS tree
 # does exactly the same substitution (@metadata@ -> omr). Used by vold for the
 # metadata-encryption key store (/metadata/vold/metadata_encryption).
-# /metadata on omr is disabled for now: the first-stage mount of the OMR partition
-# hung before init second stage (watchdog reset at ~8.7 s). Re-enable as a
-# late-mount entry once the reason is understood.
-#/dev/block/platform/soc/1d84000.ufshc/by-name/omr       /metadata              ext4    noatime,nosuid,nodev,noauto_da_alloc,discard,journal_checksum,data=ordered,errors=panic          wait,first_stage_mount,formattable
+# NOTE: /metadata must be mounted in first stage because vold starts in early-fs
+# (before late-fs) and needs it for the metadata-encryption key store. The device
+# name must be the DT partition name (omr): first-stage waits for a uevent whose
+# partition name matches, so a raw "sda30" basename never matches and times out.
+/dev/block/by-name/omr                                  /metadata              ext4    noatime,nosuid,nodev,noauto_da_alloc,discard,journal_checksum,data=ordered,errors=panic          wait,first_stage_mount
 # /data switched to f2fs (matches the exynos9820 family): inlinecrypt + ICE,
 # metadata encryption (dm-default-key) with the key kept on /metadata.
 # quota/check/checkpoint=fs are handled by fsck.f2fs+fs_mgr for f2fs (the ext4
 # tune2fs prjquota path was what failed on this 4.14 kernel, not the f2fs one).
-/dev/block/bootdevice/by-name/userdata                  /data                  f2fs    noatime,nosuid,nodev,discard,reserve_root=32768,resgid=1065,fsync_mode=nobarrier,inlinecrypt          latemount,wait,check,quota,formattable,checkpoint=fs,fileencryption=ice,fscompress,readahead_size_kb=128
+# NOTE: no metadata_encryption=<cipher> option here. ro.product.first_api_level
+# is 28 on this device, so vold selects the legacy dm-default-key format
+# (options_format_version 1) and *rejects* metadata_encryption options outright
+# ("metadata_encryption options cannot be set in legacy mode"), failing before it
+# ever touches /metadata. Legacy mode implies AES-256-XTS, which is what the
+# 4.14 Samsung dm-default-key target expects anyway.
+/dev/block/bootdevice/by-name/userdata                  /data                  f2fs    noatime,nosuid,nodev,discard,reserve_root=32768,resgid=1065,fsync_mode=nobarrier,inlinecrypt          latemount,wait,check,quota,formattable,checkpoint=fs,fileencryption=ice,keydirectory=/metadata/vold/metadata_encryption,fscompress,readahead_size_kb=128
 /dev/block/bootdevice/by-name/persist                   /mnt/vendor/persist    ext4    noatime,nosuid,nodev,noauto_da_alloc,discard,journal_checksum,data=ordered,errors=panic          wait,check
 /dev/block/bootdevice/by-name/misc                      /misc                  emmc    defaults                                                                                         defaults,first_stage_mount
 /dev/block/bootdevice/by-name/cache                     /cache                 ext4    noatime,nosuid,nodev,noauto_da_alloc,discard,journal_checksum,data=ordered,errors=panic          wait,check
